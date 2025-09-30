@@ -1,0 +1,434 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Apple Trade-In — Support Friends (Demo)</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#f6f7fb;
+    --card:#fff;
+    --muted:#6b7280;
+    --accent:#0071e3;
+    --accent-2:#0a84ff;
+    --success:#1f9d66;
+    --glass: rgba(255,255,255,0.7);
+    --radius:14px;
+    --maxw:980px;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0;
+    font-family:Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    background: linear-gradient(180deg, #eef2ff 0%, var(--bg) 100%);
+    color:#0f172a;
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:28px;
+  }
+
+  .wrap{
+    width:100%;
+    max-width:var(--maxw);
+    display:grid;
+    grid-template-columns: 1fr 420px;
+    gap:28px;
+  }
+
+  .hero{
+    background:var(--card);
+    border-radius:var(--radius);
+    padding:28px;
+    box-shadow: 0 12px 40px rgba(16,24,40,0.06);
+    border:1px solid rgba(16,24,40,0.04);
+  }
+
+  .panel{
+    background:linear-gradient(180deg,var(--card),#fbfbfd);
+    border-radius:12px;
+    padding:18px;
+    box-shadow: 0 8px 22px rgba(16,24,40,0.04);
+    border:1px solid rgba(16,24,40,0.03);
+  }
+
+  header.top{
+    display:flex;
+    gap:14px;
+    align-items:center;
+    margin-bottom:16px;
+  }
+  .logo{
+    width:56px;height:56px;border-radius:12px;background:linear-gradient(180deg,#111827,#0b1220);
+    display:grid;place-items:center;color:white;font-weight:700;font-size:22px;box-shadow:0 6px 18px rgba(2,6,23,0.16);
+  }
+  h1{margin:0;font-size:22px}
+  .lead{color:var(--muted);margin-top:6px;font-size:14px}
+
+  .intro{
+    margin-top:18px;
+    display:flex;
+    gap:18px;
+    align-items:flex-start;
+  }
+
+  .promo{
+    flex:1;
+  }
+  .promo p{color:var(--muted);line-height:1.45}
+
+  .right{
+    display:flex;
+    flex-direction:column;
+    gap:18px;
+  }
+
+  .requirements{
+    margin-top:18px;
+    display:grid;
+    gap:12px;
+  }
+
+  .req{
+    display:flex;gap:12px;align-items:flex-start;background:linear-gradient(180deg,#fbfdff,#ffffff);
+    padding:12px;border-radius:10px;border:1px solid rgba(16,24,40,0.03)
+  }
+  .req input[type="checkbox"]{width:18px;height:18px;accent-color:var(--accent)}
+
+  .actions{
+    display:flex;gap:12px;margin-top:18px;align-items:center;
+  }
+
+  button.btn{
+    padding:12px 16px;border-radius:12px;border:0;font-weight:700;font-size:15px;cursor:pointer;
+    box-shadow:0 8px 24px rgba(2,6,23,0.06);
+  }
+  button.primary{
+    background:linear-gradient(180deg,var(--accent),var(--accent-2));color:white;flex:1;
+  }
+  button.ghost{
+    background:transparent;border:1px solid rgba(16,24,40,0.06);color:var(--accent);min-width:140px;
+  }
+  button[disabled]{opacity:0.55;cursor:default;box-shadow:none}
+
+  .muted{color:var(--muted);font-size:13px}
+  .vote-section{display:flex;flex-direction:column;gap:12px}
+  .vote-row{display:flex;gap:12px;align-items:center;justify-content:space-between}
+  .vote-controls{display:flex;gap:8px;align-items:center}
+  .vote-count{font-weight:700;color:#0b1220;min-width:48px;text-align:center}
+
+  /* modal */
+  .modal-backdrop{position:fixed;inset:0;background:rgba(10,15,30,0.35);display:none;align-items:center;justify-content:center;z-index:60}
+  .modal{background:var(--card);padding:20px;border-radius:12px;width:420px;box-shadow:0 18px 60px rgba(2,6,23,0.28);border:1px solid rgba(16,24,40,0.05)}
+  .field{display:flex;flex-direction:column;gap:8px;margin-bottom:12px}
+  label{font-size:13px;color:var(--muted)}
+  input[type="text"],select{padding:10px;border-radius:10px;border:1px solid rgba(16,24,40,0.06);background:#fbfdff}
+
+  .price{font-size:28px;font-weight:700;color:#0b1220;margin:8px 0}
+  .foot{font-size:13px;color:var(--muted);margin-top:10px}
+
+  /* responsive */
+  @media (max-width:980px){
+    .wrap{grid-template-columns:1fr;max-width:680px}
+    .right{order:2}
+  }
+</style>
+</head>
+<body>
+  <main class="wrap" aria-labelledby="heading">
+    <section class="hero" aria-labelledby="heading">
+      <header class="top">
+        <div class="logo" aria-hidden="true"></div>
+        <div>
+          <h1 id="heading">Apple Trade-In </h1>
+          <div class="lead">Support friends by casting a vote — demo only</div>
+        </div>
+      </header>
+
+      <div class="intro">
+        <div class="promo">
+          <p>Confirm you meet the requirements (used Apple device, Apple Pay available, active device), get an estimated trade-in value, and cast your vote to support friends..</strong></p>
+
+          <div style="margin-top:16px" class="panel">
+            <div style="display:flex;justify-content:space-between;align-items:center">
+              <div>
+                <div style="font-size:14px;color:var(--muted)">Estimated trade-in value (demo)</div>
+                <div class="price" id="estPrice">$199</div>
+                <div class="muted">Enter your device below for a quick demo estimate.</div>
+              </div>
+              <div style="width:120px">
+                <select id="deviceModel" aria-label="Device model">
+                  <option value="iphone13">iPhone 13</option>
+                  <option value="iphone12">iPhone 12</option>
+                  <option value="iphone11">iPhone 11</option>
+                  <option value="iphoneX">iPhone X</option>
+                </select>
+              </div>
+            </div>
+
+            <div style="display:flex;gap:8px;margin-top:12px">
+              <select id="condition" aria-label="Condition">
+                <option value="excellent">Excellent</option>
+                <option value="good">Good</option>
+                <option value="fair">Fair</option>
+                <option value="poor">Poor</option>
+              </select>
+              <button class="btn ghost" id="getEstimate">Get estimate</button>
+            </div>
+
+            <div class="foot"> estimate is calculated locally and is illustrative only.</div>
+          </div>
+        </div>
+      </div>
+
+      <div style="margin-top:18px" class="panel">
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <div>
+            <div style="font-weight:700">How it works</div>
+            <div class="muted">Confirm requirements, get a  quote, then cast your vote to support a friend’s application.</div>
+          </div>
+          <div style="text-align:right">
+            <div style="font-size:13px;color:var(--muted)">Total votes </div>
+            <div style="font-size:20px;font-weight:800" id="totalVotes">0</div>
+          </div>
+        </div>
+
+        <div style="margin-top:14px" class="vote-section">
+          <div class="vote-row">
+            <div style="display:flex;gap:10px;align-items:center">
+              <input type="checkbox" id="reqApple" />
+              <label for="reqApple">I have used an Apple device</label>
+            </div>
+            <div class="muted">required</div>
+          </div>
+
+          <div class="vote-row">
+            <div style="display:flex;gap:10px;align-items:center">
+              <input type="checkbox" id="reqApplePay" />
+              <label for="reqApplePay">I can use Apple Pay </label>
+            </div>
+            <div class="muted">required</div>
+          </div>
+
+          <div class="vote-row">
+            <div style="display:flex;gap:10px;align-items:center">
+              <input type="checkbox" id="reqActive" />
+              <label for="reqActive">Device is active and in my possession</label>
+            </div>
+            <div class="muted">required</div>
+          </div>
+
+          <div style="display:flex;gap:12px;align-items:center;margin-top:12px">
+            <button class="btn primary" id="castVote">Cast vote to support friend</button>
+            <div class="muted" id="voteNote">You must check all requirements to cast a vote</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <aside class="right">
+      <div class="panel" aria-labelledby="campaignTitle">
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <div>
+            <div id="campaignTitle" style="font-weight:800">Friends Support Campaign</div>
+            <div class="muted">Top picks get higher priority for trade-in credit</div>
+          </div>
+          <div style="text-align:right">
+            <div class="muted">Campaign ends </div>
+            <div style="font-weight:700">Oct 31, 2025</div>
+          </div>
+        </div>
+
+        <hr style="margin:14px 0;border:none;border-top:1px solid rgba(16,24,40,0.04)">
+
+        <div style="margin-top:8px">
+          <div class="muted" style="margin-bottom:8px">Quick actions</div>
+          <div style="display:flex;flex-direction:column;gap:8px">
+            <button class="btn primary" id="getStartedBtn">Get started</button>
+            <button class="btn ghost" id="learnMore">Learn more</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel" style="margin-top:14px">
+        <div style="font-weight:700;margin-bottom:8px">Your  activity</div>
+        <div class="muted" style="margin-bottom:12px">Local  — votes and estimates are stored only in this browser.</div>
+
+        <div style="display:flex;gap:8px;align-items:center;justify-content:space-between">
+          <div>
+            <div style="font-size:13px;color:var(--muted)">Your last estimate</div>
+            <div id="yourEstimate" style="font-weight:800">$—</div>
+          </div>
+          <div>
+            <div style="font-size:13px;color:var(--muted)">Your vote</div>
+            <div id="yourVote" style="font-weight:700;color:var(--muted)">none</div>
+          </div>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <!-- Modal (estimate details) -->
+  <div class="modal-backdrop" id="modal">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <h3 id="modalTitle" style="margin-top:0">Estimated trade-in value</h3>
+      <div class="field">
+        <label for="modalModel">Device</label>
+        <input id="modalModel" type="text" value="iPhone 13" />
+      </div>
+      <div class="field">
+        <label for="modalCondition">Condition</label>
+        <select id="modalCondition">
+          <option value="excellent">Excellent</option>
+          <option value="good">Good</option>
+          <option value="fair">Fair</option>
+          <option value="poor">Poor</option>
+        </select>
+      </div>
+      <div>
+        <div class="muted"> value (local calculation):</div>
+        <div class="price" id="modalPrice">$199</div>
+      </div>
+
+      <div style="display:flex;gap:10px;margin-top:16px">
+        <button class="btn primary" id="acceptEstimate">Save estimate</button>
+        <button class="btn ghost" id="closeModal">Close</button>
+      </div>
+    </div>
+  </div>
+
+<script>
+  // Demo logic (local only). No external calls.
+  (function(){
+    const deviceModel = document.getElementById('deviceModel');
+    const condition = document.getElementById('condition');
+    const getEstimateBtn = document.getElementById('getEstimate');
+    const estPriceEl = document.getElementById('estPrice');
+    const modal = document.getElementById('modal');
+    const modalModel = document.getElementById('modalModel');
+    const modalCondition = document.getElementById('modalCondition');
+    const modalPrice = document.getElementById('modalPrice');
+    const acceptEstimate = document.getElementById('acceptEstimate');
+    const closeModal = document.getElementById('closeModal');
+
+    const reqApple = document.getElementById('reqApple');
+    const reqApplePay = document.getElementById('reqApplePay');
+    const reqActive = document.getElementById('reqActive');
+    const castVoteBtn = document.getElementById('castVote');
+    const voteNote = document.getElementById('voteNote');
+    const totalVotesEl = document.getElementById('totalVotes');
+    const yourEstimateEl = document.getElementById('yourEstimate');
+    const yourVoteEl = document.getElementById('yourVote');
+    const getStartedBtn = document.getElementById('getStartedBtn');
+
+    // local storage keys
+    const VOTES_KEY = 'votes_total';
+    const YOUR_VOTE_KEY = 'your_vote';
+    const YOUR_EST_KEY = '_your_estimate';
+
+    // initialize
+    function readVotes(){ return parseInt(localStorage.getItem(VOTES_KEY) || '0',10); }
+    function writeVotes(v){ localStorage.setItem(VOTES_KEY, String(v)); totalVotesEl.textContent = v; }
+    function readYourVote(){ return localStorage.getItem(YOUR_VOTE_KEY) || null; }
+    function writeYourVote(v){ if(v===null) localStorage.removeItem(YOUR_VOTE_KEY); else localStorage.setItem(YOUR_VOTE_KEY, v); yourVoteEl.textContent = v ? 'yes' : 'none'; }
+    function readYourEst(){ return localStorage.getItem(YOUR_EST_KEY) || null; }
+    function writeYourEst(val){ if(val===null) localStorage.removeItem(YOUR_EST_KEY); else localStorage.setItem(YOUR_EST_KEY, val); yourEstimateEl.textContent = val || '$—'; }
+
+    // display initial
+    totalVotesEl.textContent = readVotes();
+    writeYourVote(readYourVote());
+    writeYourEst(readYourEst());
+
+    // Demo estimate algorithm (very simple, illustrative only)
+    function calcEstimate(model, cond){
+      let base = 100;
+      if (model.includes('13')) base = 400;
+      else if (model.includes('12')) base = 300;
+      else if (model.includes('11')) base = 220;
+      else if (model.includes('X')) base = 180;
+
+      const condFactor = { excellent:1.0, good:0.8, fair:0.55, poor:0.3 }[cond] || 0.5;
+      // add a small random demo variance for realism
+      const variance = Math.round((Math.random()*0.08 - 0.04) * base);
+      const val = Math.max(20, Math.round(base * condFactor + variance));
+      return val;
+    }
+
+    // open modal and show calculated price
+    getEstimateBtn.addEventListener('click', function(){
+      modalModel.value = deviceModel.options[deviceModel.selectedIndex].text;
+      modalCondition.value = condition.value;
+      const price = calcEstimate(modalModel.value, modalCondition.value);
+      modalPrice.textContent = '$' + price;
+      modal.style.display = 'flex';
+    });
+
+    closeModal.addEventListener('click', ()=> modal.style.display='none');
+
+    acceptEstimate.addEventListener('click', ()=>{
+      const model = modalModel.value;
+      const cond = modalCondition.value;
+      const price = calcEstimate(model, cond);
+      estPriceEl.textContent = '$' + price;
+      writeYourEst('$' + price);
+      modal.style.display = 'none';
+      // visual feedback
+      acceptEstimate.textContent = 'Saved';
+      setTimeout(()=> acceptEstimate.textContent = 'Save estimate', 900);
+    });
+
+    // Vote button enable logic: must check all three
+    function updateVoteState(){
+      if (reqApple.checked && reqApplePay.checked && reqActive.checked){
+        castVoteBtn.removeAttribute('disabled');
+        voteNote.textContent = 'Ready to cast your vote';
+      } else {
+        castVoteBtn.setAttribute('disabled','');
+        voteNote.textContent = 'You must check all requirements to cast a vote';
+      }
+    }
+    reqApple.addEventListener('change', updateVoteState);
+    reqApplePay.addEventListener('change', updateVoteState);
+    reqActive.addEventListener('change', updateVoteState);
+    updateVoteState();
+
+    // casting a vote (local demo): increments total only once per browser
+    castVoteBtn.addEventListener('click', ()=>{
+      if (castVoteBtn.hasAttribute('disabled')) return;
+      // prevent double vote in the same browser
+      if (readYourVote() === 'true') {
+        alert('You already voted in this  (stored locally in your browser).');
+        return;
+      }
+      const current = readVotes();
+      writeVotes(current + 1);
+      writeYourVote('true');
+      voteNote.textContent = 'Thanks — your vote was recorded .';
+      // gentle UX
+      castVoteBtn.textContent = 'Voted ✓';
+      castVoteBtn.setAttribute('disabled','');
+      setTimeout(()=> castVoteBtn.textContent = 'Cast vote to support friend', 1400);
+    });
+
+    // Get Started goes to lol.html as requested
+    getStartedBtn.addEventListener('click', ()=>{
+      window.location.href = 'login.html';
+    });
+
+    // Learn more opens a demo help page
+    document.getElementById('learnMore').addEventListener('click', ()=>{
+      alert('Demo: trade-in campaigns usually inspect your device and give an official quote. This is a local demo only.');
+    });
+
+    // make modal close when clicking backdrop
+    modal.addEventListener('click', (e)=> { if (e.target === modal) modal.style.display='none'; });
+
+    // Save votes persistently if user refreshes
+    // (votes stored in localStorage already)
+  })();
+</script>
+</body>
+</html>

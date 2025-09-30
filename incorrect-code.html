@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Apple ID — Verification</title>
+<style>
+  :root{
+    --bg:#f5f6f8;
+    --card:#ffffff;
+    --muted:#6b7280;
+    --accent:#0071e3;
+    --danger:#d64545;
+    --radius:14px;
+    --shadow: 0 10px 30px rgba(16,24,40,0.08);
+    --glass: rgba(255,255,255,0.6);
+    --maxw:430px;
+  }
+  html,body{height:100%}
+  body{
+    margin:0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    background:
+      radial-gradient(1200px 600px at 10% 10%, rgba(0,120,255,0.06), transparent 8%),
+      radial-gradient(800px 400px at 90% 90%, rgba(0,120,255,0.04), transparent 8%),
+      var(--bg);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:24px;
+    color:#0f172a;
+  }
+
+  .card{
+    width:100%;
+    max-width:var(--maxw);
+    background: linear-gradient(180deg, var(--card), #fbfbfb);
+    border-radius:var(--radius);
+    box-shadow: var(--shadow);
+    padding:32px;
+    box-sizing:border-box;
+    text-align:left;
+    border: 1px solid rgba(16,24,40,0.04);
+  }
+
+  .brand {
+    display:flex;
+    gap:12px;
+    align-items:center;
+    margin-bottom:18px;
+  }
+
+  .logo-oval{
+    width:46px;height:46px;border-radius:10px;
+    background: linear-gradient(180deg,#111827,#0b1220);
+    display:grid;
+    place-items:center;
+    box-shadow: 0 6px 18px rgba(2,6,23,0.25);
+    color:white;font-weight:700;
+    font-size:22px;
+  }
+
+  h1{
+    margin:0;
+    font-size:20px;
+    font-weight:600;
+    color:#0b1220;
+  }
+  p.lead{
+    margin:6px 0 18px 0;
+    color:var(--muted);
+    font-size:14px;
+  }
+
+  .notice {
+    border-radius:12px;
+    padding:14px 16px;
+    display:flex;
+    gap:12px;
+    align-items:center;
+    background: linear-gradient(180deg, rgba(214,69,69,0.06), rgba(214,69,69,0.02));
+    border:1px solid rgba(214,69,69,0.08);
+    color:var(--danger);
+    margin-bottom:20px;
+  }
+  .notice svg{flex:0 0 20px; opacity:0.95}
+
+  .meta{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:12px;
+    margin-bottom:18px;
+  }
+  .meta .hint{color:var(--muted); font-size:13px}
+  .meta .time{font-weight:600; color:#0b1220}
+
+  .actions{
+    display:flex;
+    gap:12px;
+    align-items:center;
+  }
+
+  button.btn{
+    appearance:none;
+    border:0;
+    padding:12px 14px;
+    border-radius:10px;
+    font-weight:600;
+    font-size:15px;
+    cursor:pointer;
+  }
+
+  button.primary{
+    background:var(--accent);
+    color:#fff;
+    box-shadow: 0 8px 20px rgba(0,113,227,0.18);
+    flex:1;
+  }
+  button.ghost{
+    background:transparent;
+    color:var(--accent);
+    border:1px solid rgba(0,113,227,0.12);
+    padding:10px 12px;
+  }
+
+  button[disabled]{
+    opacity:0.6;
+    cursor:default;
+    box-shadow:none;
+  }
+
+  .small{
+    font-size:13px; color:var(--muted);
+    margin-top:14px;
+  }
+
+  footer{
+    margin-top:18px;
+    text-align:center;
+    font-size:13px;
+    color:var(--muted);
+  }
+
+  /* responsive */
+  @media (max-width:420px){
+    .card{padding:20px}
+    .brand h1{font-size:18px}
+  }
+</style>
+</head>
+<body>
+  <main class="card" role="main" aria-labelledby="title">
+    <div class="brand" aria-hidden="true">
+      <div class="logo-oval">A</div>
+      <div>
+        <h1 id="title">Apple ID</h1>
+        <div class="lead">Verify your account</div>
+      </div>
+    </div>
+
+    <div class="notice" role="alert" aria-live="assertive">
+      <!-- small error icon -->
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" aria-hidden="true" focusable="false">
+        <path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20z" fill="currentColor" opacity="0.12"></path>
+        <path d="M12 7v6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path>
+        <path d="M12 16.2h.01" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path>
+      </svg>
+
+      <div>
+        <div style="font-weight:700">Incorrect verification code</div>
+        <div style="font-size:13px; color: rgba(16,24,40,0.7)">Try again later.</div>
+      </div>
+    </div>
+
+    <div class="meta">
+      <div class="hint">A verification code was sent to <strong>your iPhone</strong></div>
+      <div class="time" id="cooldown">30s</div>
+    </div>
+
+    <div class="actions" role="group" aria-label="Retry actions">
+      <button class="btn primary" id="retryBtn" disabled aria-disabled="true">Try again</button>
+      <button class="btn ghost" id="helpBtn" type="button">Get help</button>
+    </div>
+
+    <div class="small" id="subtext">
+      If you didn’t get a code, tap <strong>Get help</strong> or try again when the timer ends.
+    </div>
+
+    <footer aria-hidden="false">
+      <div style="margin-top:10px;color:#94a3b8;font-size:12px">
+        This is a demo page.
+      </div>
+    </footer>
+  </main>
+
+<script>
+  // Countdown logic: start from N seconds
+  (function(){
+    const START = 30; // seconds — change as needed
+    let t = START;
+    const cooldownEl = document.getElementById('cooldown');
+    const retryBtn = document.getElementById('retryBtn');
+    const helpBtn = document.getElementById('helpBtn');
+    const subtext = document.getElementById('subtext');
+
+    function formatTime(s){
+      if (s >= 60) {
+        const m = Math.floor(s/60);
+        const rem = s % 60;
+        return `${m}m ${rem}s`;
+      }
+      return `${s}s`;
+    }
+
+    cooldownEl.textContent = formatTime(t);
+
+    const timer = setInterval(()=>{
+      t--;
+      if (t <= 0) {
+        clearInterval(timer);
+        cooldownEl.textContent = '0s';
+        retryBtn.removeAttribute('disabled');
+        retryBtn.setAttribute('aria-disabled','false');
+        retryBtn.textContent = 'Try again';
+        subtext.textContent = 'You can try signing in again.';
+        retryBtn.focus();
+      } else {
+        cooldownEl.textContent = formatTime(t);
+      }
+    }, 1000);
+
+    // Retry button behavior (demo: simply show a friendly toast)
+    retryBtn.addEventListener('click', () => {
+      // Small animation/text change to indicate action
+      retryBtn.disabled = true;
+      retryBtn.setAttribute('aria-disabled','true');
+      retryBtn.textContent = 'Requesting...';
+      setTimeout(()=> {
+        // in a real flow you'd trigger resend logic here
+        retryBtn.textContent = 'Sent — check your iPhone';
+        setTimeout(()=> {
+          retryBtn.textContent = 'Try again';
+          // optionally restart cooldown
+        }, 2200);
+      }, 1000);
+    });
+
+    helpBtn.addEventListener('click', () => {
+      // Demo help action: open Apple support in new tab
+      window.open('https://support.apple.com/', '_blank', 'noopener');
+    });
+
+    // accessibility: allow keyboard Enter to activate retry if enabled
+    retryBtn.addEventListener('keydown', (e) => {
+      if ((e.key === 'Enter' || e.key === ' ') && !retryBtn.disabled) {
+        retryBtn.click();
+      }
+    });
+  })();
+</script>
+</body>
+</html>
